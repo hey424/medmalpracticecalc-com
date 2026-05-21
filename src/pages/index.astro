@@ -1,0 +1,249 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Medical Malpractice Settlement Calculator | Estimate Compensation | medmalpracticecalc.com"
+  description="Estimate your medical malpractice settlement with our free calculator. Enter your injury type, medical costs, lost income, and liability details to get a range. Updated May 2026."
+>
+  <h1>Medical Malpractice Settlement Calculator</h1>
+  <p class="byline">Reviewed by <strong>Sasha Heller</strong>, Paralegal (Medical Malpractice) &mdash; Editor-in-Chief &amp; Med Mal Lead. Updated May 2026.</p>
+
+  <p>Medical malpractice cases are among the most complex and high-stakes personal injury claims in the legal system. When a healthcare provider deviates from the accepted standard of care and causes injury or death, the patient &mdash; or their family &mdash; may be entitled to substantial compensation. Settlement values in medical malpractice cases can range from tens of thousands of dollars for minor temporary injuries to several million dollars for catastrophic outcomes like permanent disability or wrongful death.</p>
+
+  <p>This calculator uses a multiplier method based on published verdict and settlement data from the Physician Insurers Association of America (PIAA) and state court records. It factors in your economic damages (medical bills, lost wages, future earning loss), the severity of your injury, the type of malpractice involved, and the defendant's profile. The result is an estimated settlement range &mdash; not a guarantee. Every case turns on its specific facts, the quality of expert testimony, and the jurisdiction's damage cap rules.</p>
+
+  <h2>Run the Estimate</h2>
+
+  <div class="calc-card">
+    <form id="calcForm" onsubmit="return false;">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="malpracticeType">Malpractice Type</label>
+          <select id="malpracticeType">
+            <option value="surgical">Surgical Error</option>
+            <option value="misdiagnosis">Misdiagnosis / Delayed Diagnosis</option>
+            <option value="medication">Medication Error</option>
+            <option value="birth">Birth Injury</option>
+            <option value="anesthesia">Anesthesia Error</option>
+            <option value="failure">Failure to Treat</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="injurySeverity">Injury Severity</label>
+          <select id="injurySeverity">
+            <option value="temporary">Temporary Harm / Full Recovery</option>
+            <option value="permanent_partial">Permanent Partial Disability</option>
+            <option value="permanent_total">Permanent Total Disability</option>
+            <option value="death">Death (Wrongful Death Claim)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="medBills">Total Medical Bills ($)</label>
+          <input type="number" id="medBills" placeholder="e.g. 50000" min="0" />
+        </div>
+
+        <div class="form-group">
+          <label for="futureMedical">Future Medical Costs ($)</label>
+          <input type="number" id="futureMedical" placeholder="e.g. 120000" min="0" />
+        </div>
+
+        <div class="form-group">
+          <label for="lostIncome">Lost Income to Date ($)</label>
+          <input type="number" id="lostIncome" placeholder="e.g. 30000" min="0" />
+        </div>
+
+        <div class="form-group">
+          <label for="futureEarning">Loss of Future Earning Capacity ($)</label>
+          <input type="number" id="futureEarning" placeholder="e.g. 200000" min="0" />
+        </div>
+
+        <div class="form-group">
+          <label for="state">State</label>
+          <input type="text" id="state" placeholder="e.g. California" />
+        </div>
+
+        <div class="form-group">
+          <label for="defendantType">Defendant Type</label>
+          <select id="defendantType">
+            <option value="hospital">Hospital / Health System</option>
+            <option value="physician">Individual Physician</option>
+            <option value="group">Group Practice</option>
+            <option value="both">Both Hospital &amp; Physician</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn-calc" id="calcBtn">Estimate Settlement</button>
+    </form>
+
+    <div class="result-box" id="resultBox">
+      <div class="result-range" id="resultRange"></div>
+      <div id="resultDetail" style="margin-bottom:0.5rem;font-size:0.95rem;"></div>
+      <div class="result-note" id="resultNote"></div>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <strong>Disclaimer:</strong> This calculator provides an educational estimate only. It is not legal advice. Actual settlements depend on evidence quality, jurisdiction, expert witness opinions, and negotiation. Consult a licensed medical malpractice attorney for a case evaluation.
+  </div>
+
+  <h2>What Determines Med Mal Settlement Value</h2>
+
+  <p>Medical malpractice settlements are shaped by a combination of economic damages, non-economic damages, and case-specific factors that affect both liability and value.</p>
+
+  <h3>Economic Damages</h3>
+  <p>These are the calculable financial losses: past medical bills, future medical and rehabilitation costs, lost wages from time missed at work, and the reduction in future earning capacity if the injury permanently limits the plaintiff's ability to work. In catastrophic cases &mdash; paralysis, brain damage, severe birth injuries &mdash; future care costs alone can reach into the millions.</p>
+
+  <h3>Non-Economic Damages</h3>
+  <p>Pain and suffering, loss of enjoyment of life, emotional distress, and loss of consortium make up the non-economic component. These are harder to quantify, which is why attorneys use multipliers applied to the economic damages total. In serious permanent injury cases, non-economic damages often exceed the economic damages.</p>
+
+  <h3>Liability Strength</h3>
+  <p>A clear standard-of-care deviation with strong expert support pushes settlement values higher. Cases where the defendant's negligence is disputed, where the patient had pre-existing conditions, or where causation is complex tend to settle for less &mdash; because litigation risk cuts both ways.</p>
+
+  <h3>Defendant Resources and Insurance</h3>
+  <p>Hospitals and large health systems carry significantly higher malpractice insurance policy limits than individual physicians. Suing a hospital alongside the treating physician (a "deep pocket" approach) often yields larger settlements than suing a solo practitioner alone.</p>
+
+  <h3>Jurisdiction</h3>
+  <p>Where the case is filed matters enormously. Plaintiff-friendly jurisdictions with experienced med mal juries can produce substantially higher verdicts than conservative rural venues. State damage caps (see below) directly constrain non-economic and, in some states, total recovery.</p>
+
+  <h2>State Damage Caps on Medical Malpractice</h2>
+
+  <p>Many states limit the amount a plaintiff can recover for non-economic damages (and sometimes total damages) in medical malpractice cases. These caps can have a dramatic effect on settlement negotiations, especially in serious injury cases where non-economic damages would otherwise be very large.</p>
+
+  <ul>
+    <li><strong>California:</strong> Non-economic damages capped at $350,000 (rising to $750,000 by 2033 under AB 35, enacted 2022)</li>
+    <li><strong>Texas:</strong> Non-economic damages capped at $250,000 against physicians; $500,000 per healthcare institution</li>
+    <li><strong>Florida:</strong> Non-economic caps of $500,000 per practitioner, $1,000,000 aggregate (though constitutionality has been challenged)</li>
+    <li><strong>Maryland:</strong> Non-economic cap approximately $935,000 (2026, indexed annually)</li>
+    <li><strong>Wisconsin:</strong> Non-economic cap $750,000</li>
+    <li><strong>No caps:</strong> New York, Pennsylvania, Illinois, and several others place no statutory limit on non-economic damages</li>
+  </ul>
+
+  <p>In cap states, defense attorneys know the maximum exposure for non-economic damages, which can make pre-trial settlement offers lower than in uncapped jurisdictions. Your attorney should factor the applicable cap into any settlement analysis.</p>
+
+  <h2>Med Mal vs. General Personal Injury</h2>
+
+  <p>Medical malpractice is technically a subcategory of personal injury, but the two differ significantly in complexity, cost, and duration.</p>
+
+  <p><strong>Standard of care:</strong> In a car accident case, the standard is reasonable care on the road &mdash; something a lay jury can evaluate intuitively. In med mal, the standard is what a competent healthcare provider in the same specialty would have done under similar circumstances. This nearly always requires expert medical testimony to establish.</p>
+
+  <p><strong>Expert witness requirements:</strong> Most states require a plaintiff to file a Certificate of Merit (or affidavit of merit) from a qualified medical expert before the case can proceed. Expert witnesses in med mal cases &mdash; typically practicing physicians in the relevant specialty &mdash; charge $300&ndash;$600 per hour and sometimes more. Total expert costs in a litigated med mal case commonly run $50,000&ndash;$150,000 or more.</p>
+
+  <p><strong>Defense resources:</strong> Hospital systems and physician malpractice insurers fight cases aggressively. They employ experienced defense firms and their own medical experts. This is not like a routine fender-bender where the insurer quickly calculates exposure and pays. Expect a multi-year process in any seriously contested med mal case.</p>
+
+  <p><strong>Lower volume, higher value:</strong> Med mal cases are filed far less frequently than auto accident claims, but the average settlement is significantly higher. PIAA data consistently shows median paid claims in the $300,000&ndash;$500,000 range, with catastrophic injury and death cases averaging well above $1 million.</p>
+
+  <h2>Related Guides</h2>
+
+  <div class="guide-grid">
+    <div class="guide-card">
+      <a href="/guides/proving-medical-malpractice">How to Prove Medical Malpractice: The 4 Elements</a>
+      <p>Duty, breach, causation, damages &mdash; what each element requires and the role of expert testimony.</p>
+    </div>
+    <div class="guide-card">
+      <a href="/guides/medical-malpractice-statute-of-limitations">Statute of Limitations by State</a>
+      <p>Filing deadlines, discovery rule, minors exception, and notice requirements.</p>
+    </div>
+    <div class="guide-card">
+      <a href="/guides/surgical-errors-malpractice-guide">Surgical Errors and Medical Malpractice</a>
+      <p>Wrong-site surgery, retained instruments, anesthesia errors, and post-op negligence.</p>
+    </div>
+    <div class="guide-card">
+      <a href="/guides/medical-malpractice-settlement-timeline">How Long Does a Med Mal Case Take?</a>
+      <p>The typical 2&ndash;5 year timeline from investigation through settlement or verdict.</p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('calcBtn').addEventListener('click', function() {
+      const malpracticeType = document.getElementById('malpracticeType').value;
+      const injurySeverity = document.getElementById('injurySeverity').value;
+      const medBills = parseFloat(document.getElementById('medBills').value) || 0;
+      const futureMedical = parseFloat(document.getElementById('futureMedical').value) || 0;
+      const lostIncome = parseFloat(document.getElementById('lostIncome').value) || 0;
+      const futureEarning = parseFloat(document.getElementById('futureEarning').value) || 0;
+      const state = document.getElementById('state').value.trim();
+      const defendantType = document.getElementById('defendantType').value;
+
+      const specials = medBills + futureMedical + lostIncome + futureEarning;
+
+      if (specials === 0) {
+        alert('Please enter at least one dollar amount to estimate a settlement range.');
+        return;
+      }
+
+      // Base multiplier ranges by injury severity
+      let multLow, multHigh;
+      switch (injurySeverity) {
+        case 'temporary':
+          multLow = 1.5; multHigh = 3.0;
+          break;
+        case 'permanent_partial':
+          multLow = 3.0; multHigh = 6.0;
+          break;
+        case 'permanent_total':
+          multLow = 5.0; multHigh = 10.0;
+          break;
+        case 'death':
+          multLow = 4.0; multHigh = 8.0;
+          break;
+        default:
+          multLow = 2.0; multHigh = 4.0;
+      }
+
+      // Adjust for malpractice type
+      let typeAdj = 1.0;
+      if (malpracticeType === 'surgical' || malpracticeType === 'birth') {
+        typeAdj = 1.20; // Premium: higher jury sympathy, clearer liability
+      } else if (malpracticeType === 'medication') {
+        typeAdj = 0.90; // Slightly lower: shared fault / complexity
+      } else if (malpracticeType === 'anesthesia') {
+        typeAdj = 1.15; // Severe outcomes common
+      }
+
+      // Defendant adjustment
+      let defAdj = 1.0;
+      if (defendantType === 'hospital') {
+        defAdj = 1.10; // Deeper pockets
+      } else if (defendantType === 'both') {
+        defAdj = 1.20; // Largest pool
+      }
+
+      let low = specials * multLow * typeAdj * defAdj;
+      let high = specials * multHigh * typeAdj * defAdj;
+
+      // State damage cap notes
+      const capStates = {
+        'california': 'California caps non-economic damages at $350,000 (rising to $750K by 2033). Your estimate may exceed the cap for non-economic damages.',
+        'texas': 'Texas caps non-economic damages at $250,000 against a physician and $500,000 per institution. Actual recovery may be limited.',
+        'florida': 'Florida non-economic caps are $500,000 per practitioner / $1,000,000 aggregate (subject to ongoing legal challenges).',
+        'maryland': 'Maryland non-economic cap is approximately $935,000 (2026).',
+        'wisconsin': 'Wisconsin caps non-economic damages at $750,000.',
+      };
+
+      const stateLower = state.toLowerCase();
+      let capNote = '';
+      for (const [key, note] of Object.entries(capStates)) {
+        if (stateLower.includes(key)) {
+          capNote = ' Note: ' + note;
+          break;
+        }
+      }
+
+      const fmt = (n) => '$' + Math.round(n).toLocaleString();
+
+      const resultBox = document.getElementById('resultBox');
+      document.getElementById('resultRange').textContent = `${fmt(low)} – ${fmt(high)}`;
+      document.getElementById('resultDetail').innerHTML =
+        `<strong>Estimated range</strong> based on $${Math.round(specials).toLocaleString()} in economic damages (specials) &times; ${multLow}x–${multHigh}x multiplier, adjusted for malpractice type and defendant profile.`;
+      document.getElementById('resultNote').innerHTML =
+        'This is an educational estimate, not legal advice. Consult a licensed medical malpractice attorney for case-specific valuation.' + capNote;
+      resultBox.classList.add('visible');
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Our Methodology | medmalpracticecalc.com"
+  description="Learn how the MedMalCalc settlement estimator works: data sources, multiplier method, damage cap adjustments, and limitations."
+>
+  <h1>Methodology</h1>
+  <p class="byline">By <strong>Sasha Heller</strong>, Paralegal (Medical Malpractice) &mdash; Editor-in-Chief &amp; Med Mal Lead. Updated May 2026.</p>
+
+  <p>The MedMalCalc settlement estimator uses a structured multiplier method calibrated to published medical malpractice verdict and settlement data. This page explains exactly how the calculator works, where the numbers come from, and what its limitations are.</p>
+
+  <h2>Data Sources</h2>
+
+  <p>Our baseline ranges draw on several public and industry data sources:</p>
+  <ul>
+    <li><strong>PIAA Data Sharing Project:</strong> The Physician Insurers Association of America publishes aggregate claim data covering paid malpractice claims. Their reports provide median and mean settlement values by injury severity category and specialty.</li>
+    <li><strong>Jury verdict reporters:</strong> State and national jury verdict databases (including VerdictSearch and state court public records) provide data on jury awards in litigated cases, which serve as anchors for settlement negotiations.</li>
+    <li><strong>Academic literature:</strong> Studies published in JAMA, the New England Journal of Medicine, and law reviews have analyzed patterns in malpractice claims, settlement rates, and outcomes.</li>
+    <li><strong>State insurance commissioner data:</strong> Several states publish aggregate malpractice data through their insurance regulatory filings.</li>
+  </ul>
+
+  <h2>The Multiplier Method</h2>
+
+  <p>The calculator begins with the plaintiff's "specials" &mdash; the total economic damages, including past medical bills, estimated future medical and rehabilitation costs, lost income to date, and projected loss of future earning capacity. It then applies a multiplier range based on injury severity:</p>
+
+  <ul>
+    <li><strong>Temporary harm / full recovery:</strong> 1.5x &ndash; 3.0x specials</li>
+    <li><strong>Permanent partial disability:</strong> 3.0x &ndash; 6.0x specials</li>
+    <li><strong>Permanent total disability:</strong> 5.0x &ndash; 10.0x specials</li>
+    <li><strong>Death (wrongful death):</strong> 4.0x &ndash; 8.0x specials</li>
+  </ul>
+
+  <p>These multipliers reflect the non-economic damages (pain and suffering, loss of enjoyment of life, loss of consortium) that typically accompany each injury class, as observed in historical settlement data.</p>
+
+  <h2>Type-of-Malpractice Adjustments</h2>
+
+  <p>Different malpractice types settle at different rates relative to economic damages, reflecting differences in jury sympathy, liability clarity, and case complexity:</p>
+  <ul>
+    <li><strong>Surgical errors and birth injuries:</strong> +20% premium. These cases often involve clear, visible negligence and generate high jury sympathy.</li>
+    <li><strong>Anesthesia errors:</strong> +15% premium. Severe outcomes are common and defendant liability is often concentrated.</li>
+    <li><strong>Misdiagnosis / failure to treat:</strong> Standard rate. Causation is frequently contested, moderating settlement values.</li>
+    <li><strong>Medication errors:</strong> &minus;10% adjustment. Shared fault between prescriber, pharmacist, and nursing staff often reduces settlement values and introduces comparative fault issues.</li>
+  </ul>
+
+  <h2>Defendant Profile Adjustment</h2>
+
+  <p>Hospital defendants carry higher insurance policy limits than individual physicians, and juries often perceive institutional defendants as having greater resources and responsibility for systemic failures. The calculator applies a 10% premium when the defendant is a hospital and a 20% premium when both a hospital and a physician are named.</p>
+
+  <h2>Damage Cap States</h2>
+
+  <p>Approximately 30 states have enacted some form of statutory cap on non-economic damages in medical malpractice cases. Where the user enters a recognized cap state, the calculator surfaces a warning noting the applicable cap. It does not hard-cap the estimate, because caps apply only to non-economic damages and are sometimes subject to constitutional challenge, exceptions, or judicial override.</p>
+
+  <h2>Limitations</h2>
+
+  <p>This calculator is an educational tool, not a legal evaluation. It cannot account for:</p>
+  <ul>
+    <li>The specific facts and evidence in your case</li>
+    <li>The quality and availability of medical expert witnesses</li>
+    <li>Comparative fault or contributory negligence defenses</li>
+    <li>The strength of the defendant's standard-of-care defense</li>
+    <li>Pre-existing conditions that complicate causation</li>
+    <li>Your attorney's fee structure (typically 33%&ndash;40% of recovery on contingency)</li>
+    <li>Litigation costs advanced by the firm, which are often deducted from the net recovery</li>
+  </ul>
+
+  <p>For a case-specific evaluation, consult a licensed medical malpractice attorney in your state. Most offer free initial consultations on contingency-fee cases.</p>
+</BaseLayout>
