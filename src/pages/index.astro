@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadCapture from '../components/LeadCapture.astro';
 ---
 
 <BaseLayout
@@ -80,7 +81,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <button type="button" class="btn-calc" id="calcBtn">Estimate Settlement</button>
     </form>
 
-    <div class="result-box" id="resultBox">
+    
+
+  <LeadCapture caseType="medical_malpractice" caseTypeLabel="Medical Malpractice" />
+<div class="result-box" id="resultBox">
       <div class="result-range" id="resultRange"></div>
       <div id="resultDetail" style="margin-bottom:0.5rem;font-size:0.95rem;"></div>
       <div class="result-note" id="resultNote"></div>
@@ -141,19 +145,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <div class="guide-grid">
     <div class="guide-card">
-      <a href="/guides/proving-medical-malpractice">How to Prove Medical Malpractice: The 4 Elements</a>
+      <a href="/guides/proving-medical-malpractice/">How to Prove Medical Malpractice: The 4 Elements</a>
       <p>Duty, breach, causation, damages &mdash; what each element requires and the role of expert testimony.</p>
     </div>
     <div class="guide-card">
-      <a href="/guides/medical-malpractice-statute-of-limitations">Statute of Limitations by State</a>
+      <a href="/guides/medical-malpractice-statute-of-limitations/">Statute of Limitations by State</a>
       <p>Filing deadlines, discovery rule, minors exception, and notice requirements.</p>
     </div>
     <div class="guide-card">
-      <a href="/guides/surgical-errors-malpractice-guide">Surgical Errors and Medical Malpractice</a>
+      <a href="/guides/surgical-errors-malpractice-guide/">Surgical Errors and Medical Malpractice</a>
       <p>Wrong-site surgery, retained instruments, anesthesia errors, and post-op negligence.</p>
     </div>
     <div class="guide-card">
-      <a href="/guides/medical-malpractice-settlement-timeline">How Long Does a Med Mal Case Take?</a>
+      <a href="/guides/medical-malpractice-settlement-timeline/">How Long Does a Med Mal Case Take?</a>
       <p>The typical 2&ndash;5 year timeline from investigation through settlement or verdict.</p>
     </div>
   </div>
